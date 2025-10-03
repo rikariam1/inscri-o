@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Formulário — Evento</title>
+  <style>
+    :root{
+      --bg:#000000;
+      --card:#0b0b0b;
+      --accent:#e11b1b; /* vermelho forte */
+      --muted:#2a2a2a;
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg) 0%, #050505 100%);
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+
+    .container{
+      width:100%;
+      max-width:980px;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:start;
+    }
+
+    /* left info card */
+    .info{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:28px;
+      border:1px solid rgba(255,255,255,0.04);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+      min-height:320px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+    .info h1{margin:0 0 8px;font-size:28px;letter-spacing:0.4px}
+    .info p{color:#bbb;line-height:1.5}
+    .accent-underline{height:6px;background:linear-gradient(90deg,var(--accent), #ff6b6b);border-radius:6px;margin:16px 0}
+
+    .qrcode-box{
+      margin-top:28px;
+      text-align:center;
+      background:rgba(255,255,255,0.02);
+      border:1px dashed rgba(255,255,255,0.05);
+      border-radius:12px;
+      padding:18px;
+    }
+    .qrcode-box img{
+      max-width:160px;
+      width:100%;
+      border-radius:12px;
+      box-shadow:0 8px 24px rgba(0,0,0,0.6);
+    }
+    .pix-text{
+      margin-top:10px;
+      font-size:14px;
+      font-weight:600;
+      color:var(--accent);
+      letter-spacing:0.5px;
+    }
+
+    /* form card */
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:18px;
+      padding:22px;
+      border:1px solid rgba(255,255,255,0.05);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.7);
+    }
+    form{display:flex;flex-direction:column;gap:14px}
+
+    label{font-size:13px;color:#ddd;margin-bottom:6px;display:block}
+    .field{display:flex;flex-direction:column;gap:6px}
+    input[type="text"], input[type="tel"], .file-input, textarea{
+      background:var(--glass);
+      border:1px solid rgba(255,255,255,0.06);
+      padding:12px 14px;
+      border-radius:10px;
+      color:#fff;
+      outline:none;
+      font-size:15px;
+    }
+    input[type="text"]::placeholder, input[type="tel"]::placeholder{color:#999}
+    textarea{min-height:92px;resize:vertical}
+
+    /* checkbox custom */
+    .checkbox-row{display:flex;align-items:center;gap:12px}
+    .checkbox{
+      appearance:none;
+      -webkit-appearance:none;
+      width:22px;height:22px;border-radius:6px;border:1px solid rgba(255,255,255,0.08);background:transparent;position:relative;cursor:pointer;
+    }
+    .checkbox:checked{background:linear-gradient(180deg,var(--accent), #b70f0f);border-color:var(--accent)}
+    .checkbox:checked::after{content:"";position:absolute;left:6px;top:3px;width:6px;height:11px;border:2px solid white;border-left:0;border-top:0;transform:rotate(40deg)}
+
+    /* file input */
+    .file-row{display:flex;gap:12px;align-items:center}
+    .file-btn{
+      padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent), #b70f0f);border:none;color:#111;font-weight:600;cursor:pointer;
+      box-shadow: 0 6px 18px rgba(225,27,27,0.18), inset 0 -6px 18px rgba(0,0,0,0.15);
+    }
+    .file-name{font-size:13px;color:#ddd;opacity:0.9}
+
+    .submit-row{display:flex;gap:12px;align-items:center;margin-top:6px}
+    .submit{
+      padding:12px 18px;border-radius:12px;background:transparent;border:2px solid var(--accent);color:var(--accent);font-weight:700;cursor:pointer;
+      transition:all .22s ease;
+    }
+    .submit.primary{background:linear-gradient(90deg,var(--accent), #ff6b6b);color:#111;border:none;box-shadow:0 10px 30px rgba(225,27,27,0.14)}
+    .submit.primary:hover{transform:translateY(-3px)}
+
+    .small{font-size:12px;color:#aaa}
+
+    /* preview box */
+    .preview{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.02);padding:10px;border-radius:10px;border:1px dashed rgba(255,255,255,0.04)}
+    .preview img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+
+    /* responsive */
+    @media (max-width:900px){
+      .container{grid-template-columns:1fr;max-width:720px}
+    }
+    @media (max-width:480px){
+      body{padding:18px}
+      .card{padding:16px}
+    }
+@media (max-width: 768px) {
+  body {
+    align-items: flex-start;  /* cola no topo */
+    padding-top: 24px;        /* só um respiro */
+  }
+}
+
+    /* subtle red glow */
+    .glow{filter:drop-shadow(0 6px 18px rgba(225,27,27,0.18))}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="info">
+      <div>
+        <h1>Confirme seus dados</h1>
+        <div class="accent-underline"></div>
+        <p>Preencha o formulário ao lado para finalizar sua inscrição. Campos obrigatórios estão marcados com <strong>*</strong>. Aceitamos comprovantes em imagem ou PDF.</p>
+
+        <ul style="color:#ccc;margin-top:12px">
+  <li><strong>Nome:</strong> seu nome completo.</li>
+  <li><strong>Tenho +18:</strong> confirme se tem 18 anos ou mais para participar.</li>
+  <li><strong>Contato de emergência:</strong> telefone de uma pessoa para contato.</li>
+  <li><strong>Comprovante do ingresso:</strong> envie imagem ou PDF.</li>
+</ul>
+<p style="color:#ff6b6b;font-weight:600;margin-top:8px">De preferência traga seu copão 🍺</p>
+
+      
+      <div class="qrcode-box">
+        <img src="https://i.imgur.com/lFKM6ye.png" alt="QR Code PIX" />
+        <div class="pix-text">PIX: 55996637231</div>
+      </div>
+    </aside>
+
+    <section class="card">
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="nome">Nome *</label>
+          <input id="nome" name="nome" type="text" placeholder="Seu nome completo" required />
+        </div>
+
+        <div class="field">
+          <label>Tenho +18 *</label>
+          <div class="checkbox-row">
+            <input id="maior" name="maior" type="checkbox" class="checkbox" required />
+            <label for="maior" class="small">Confirmo que tenho 18 anos ou mais</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="contato">Contato de Emergência *</label>
+          <input id="contato" name="contato" type="tel" placeholder="(00) 9 9999-9999" required />
+        </div>
+
+        <div class="field">
+          <label for="file">Comprovante do ingresso *</label>
+          <div class="file-row">
+            <label class="file-btn" for="file">Selecionar arquivo</label>
+            <input id="file" name="file" class="file-input" type="file" accept="image/*,application/pdf" style="display:none" required />
+            <div class="file-name" id="fileName">Nenhum arquivo selecionado</div>
+          </div>
+          <div id="previewWrap" style="margin-top:10px;display:none" class="preview">
+            <img id="previewImg" src="#" alt="preview" />
+            <div>
+              <div id="previewText" style="font-weight:700"></div>
+              <div class="small">Clique em enviar para finalizar</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="submit-row">
+          <button type="button" class="submit" id="limpar">Limpar</button>
+          <button type="submit" class="submit primary glow">Enviar inscrição</button>
+        </div>
+
+        <div id="msg" class="small" style="margin-top:6px;color:#f2b6b6"></div>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    const form = document.getElementById('form');
+    const fileInput = document.getElementById('file');
+    const fileName = document.getElementById('fileName');
+    const previewWrap = document.getElementById('previewWrap');
+    const previewImg = document.getElementById('previewImg');
+    const previewText = document.getElementById('previewText');
+    const msg = document.getElementById('msg');
+    const limpar = document.getElementById('limpar');
+
+    // show selected file name + preview for images
+    fileInput.addEventListener('change', e=>{
+      const f = e.target.files[0];
+      if(!f) { fileName.textContent = 'Nenhum arquivo selecionado'; previewWrap.style.display='none'; return }
+      fileName.textContent = f.name;
+      previewText.textContent = f.name;
+      if(f.type.startsWith('image/')){
+        const reader = new FileReader();
+        reader.onload = ev =>{
+          previewImg.src = ev.target.result;
+          previewWrap.style.display='flex';
+        }
+        reader.readAsDataURL(f);
+      } else {
+        // pdf or other
+        previewImg.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="%23ff6b6b" rx="8"/><text x="50%" y="55%" font-size="18" text-anchor="middle" fill="%23000" font-family="Arial">PDF</text></svg>';
+        previewWrap.style.display='flex';
+      }
+    });
+
+    // clear form
+    limpar.addEventListener('click', ()=>{
+      form.reset();
+      fileName.textContent = 'Nenhum arquivo selecionado';
+      previewWrap.style.display='none';
+      msg.textContent = '';
+    });
+
+    // basic validation + fake submit
+    form.addEventListener('submit', e=>{
+      e.preventDefault();
+      msg.style.color='#f2b6b6';
+      // simple checks
+      const nome = document.getElementById('nome').value.trim();
+      const maior = document.getElementById('maior').checked;
+      const contato = document.getElementById('contato').value.trim();
+      const arquivo = fileInput.files[0];
+
+      if(!nome){ msg.textContent = 'Por favor, informe seu nome.'; return }
+      if(!maior){ msg.textContent = 'É necessário confirmar que você tem 18 anos ou mais.'; return }
+      if(!contato){ msg.textContent = 'Informe um contato de emergência.'; return }
+      if(!arquivo){ msg.textContent = 'Anexe o comprovante do ingresso.'; return }
+
+      // tudo certo — aqui você enviaria para o servidor
+      msg.style.color = '#bff2d8';
+      msg.textContent = 'Inscrito com Sucesso!';
+
+      // efeito visual leve
+      document.querySelector('.card').animate([
+        { transform: 'translateY(0) scale(1)' },
+        { transform: 'translateY(-6px) scale(1.01)' },
+        { transform: 'translateY(0) scale(1)' }
+      ], { duration:420, easing:'ease-out' });
+    });
+  </script>
+</body>
+</html>
